@@ -79,10 +79,24 @@ public class SantaManager : MonoBehaviour
             yield return new WaitForSeconds(SantaAttackDelay);
         }
     }
-
-
-    public void ToggleSanta()
+    IEnumerator Frost()
     {
-        Active = !Active;
+        while (true)
+        {
+            SantaFrost += Time.deltaTime;
+            if (SantaFrost >= SantaFrostLimit)
+            {
+                Active = false;
+                yield break;
+            }
+            yield return null;
+        }
+    }
+
+
+    public void StartSanta()
+    {
+        Active = true;
+        StartCoroutine(Frost());
     }
 }
