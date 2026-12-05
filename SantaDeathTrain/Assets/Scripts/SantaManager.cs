@@ -70,8 +70,8 @@ public class SantaManager : MonoBehaviour
             GameObject target = targets[UnityEngine.Random.Range(0, targets.Count)];
             try
             {
-                target.GetComponent<ObjectHealth>().TakeDamage(SantaDamage);
-                if (target.GetComponent<ObjectHealth>().Health <= 0)
+                target.GetComponent<ObjectStats>().TakeDamage(SantaDamage);
+                if (target.GetComponent<ObjectStats>().Health <= 0)
                 {
                     if (targets.Count > 1)
                     {

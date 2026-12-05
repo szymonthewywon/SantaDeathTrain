@@ -77,6 +77,9 @@ public class Dragger : MonoBehaviour
                     {
                         draggedObject = collidersUnderMouse[i].gameObject;
                         currentState = DragState;
+                        draggedObject.GetComponent<ObjectStats>().Dragged = true;
+                        dragRB = draggedObject.GetComponent<Rigidbody2D>();
+                        dragRB.linearDamping = 0f;
                         Debug.Log("Dragging");
                         break;
                     }
@@ -95,13 +98,15 @@ public class Dragger : MonoBehaviour
         if (m1Up)
         {
             Debug.Log("Stopped Drag");
+            draggedObject.GetComponent<ObjectStats>().Dragged = false;
             dragRB = null;
+            draggedObject = null;
             currentState = CheckState;
         }
 
         if (draggedObject != null) 
         {
-            dragRB = draggedObject.GetComponent<Rigidbody2D>();
+            
             DragObject();
         }
 

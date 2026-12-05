@@ -1,12 +1,24 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class ObjectHealth : MonoBehaviour
+public class ObjectManager : MonoBehaviour
 {
-    public int Health;
-
-    public void TakeDamage(int damage)
+    GameObject[] objects;
+    private ObjectStats stats;
+    private void Start()
     {
-        Health -= damage;
+        objects = GameObject.FindGameObjectsWithTag("Drag");
     }
 
+    private void Update()
+    {
+        
+        for (int i = 0; i < objects.Length; i++) 
+        {
+            stats = objects[i].GetComponent<ObjectStats>();
+            if (!stats.Dragged && objects[i]) 
+            { }
+        }
+
+    }
 }
