@@ -9,18 +9,21 @@ public class SantaManager : MonoBehaviour
     [Header("Santa Speed Settings")]
     [SerializeField] private Rigidbody2D SantaRigidbody;
     [SerializeField] private float SantaSpeed = 0f;
-    [SerializeField]private bool Active = false; 
+    [SerializeField] private bool Active = false; 
 
     [Header("Santa Attack Settings")]
     [SerializeField] private int SantaDamage = 1;
     [SerializeField] private float SantaAttackDelay = 1f;
-    [SerializeField] private bool Attacking = false;
+    //[SerializeField] private bool Attacking = false;
     public List<GameObject> targets = new List<GameObject>();
 
     [Header("Santa Frost Settings")]
     public float SantaFrost = 0f;
     [SerializeField] private float SantaFrostLimit;
-    
+
+    [Header("Santa Timer Settings")]
+    [SerializeField] private float timeSinceAttack;
+
 
     void Start()
     {
@@ -31,15 +34,12 @@ public class SantaManager : MonoBehaviour
     void Update()
     {
         if (!Active) return;
-        if (Attacking) return;
+        
         if (targets.Count > 0)
         {
-            StartCoroutine(Attack());
+            Attack();
         }
-        else
-        {
-            Move();
-        }
+        Move();
 
     }
     private void OnCollisionEnter2D(Collision2D collision)
@@ -47,22 +47,39 @@ public class SantaManager : MonoBehaviour
         targets.Add(collision.gameObject);
     }
 
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (targets.Count > 1)
+        {
+            targets[targets.IndexOf(collision.gameObject)] = targets[targets.Count - 1];
+            targets.RemoveAt(targets.Count - 1);
+            targets.TrimExcess();
+        }
+        else { targets.Remove(collision.gameObject); }
+    }
+
     private void Move()
     {
         SantaRigidbody.linearVelocity = Vector2.right * SantaSpeed;
     }
 
-    IEnumerator Attack() 
-    { 
-        while (true) {
-            Attacking = true;
+    private void Attack() 
+    {
+        if(CDTimer(ref SantaAttackDelay, ref timeSinceAttack)) 
+        {
             GameObject target = targets[UnityEngine.Random.Range(0, targets.Count)];
             try
             {
                 target.GetComponent<ObjectHealth>().TakeDamage(SantaDamage);
                 if (target.GetComponent<ObjectHealth>().Health <= 0)
                 {
-                    targets.Remove(target);
+                    if (targets.Count > 1)
+                    {
+                        targets[targets.IndexOf(target)] = targets[targets.Count - 1];
+                        targets.RemoveAt(targets.Count - 1);
+                        targets.TrimExcess();
+                    }
+                    else {targets.Remove(target); }
                     Destroy(target);
                 }
 
@@ -71,13 +88,8 @@ public class SantaManager : MonoBehaviour
             {
                 Debug.LogError("Error occurred while attacking target: " + e.Message);
             }
-            if (targets.Count == 0)
-            {
-                Attacking = false;
-                yield break;
-            }
-            yield return new WaitForSeconds(SantaAttackDelay);
         }
+  
     }
     IEnumerator Frost()
     {
@@ -98,5 +110,15 @@ public class SantaManager : MonoBehaviour
     {
         Active = true;
         StartCoroutine(Frost());
+    }
+
+    private bool CDTimer(ref float cooldown, ref float timeElapsed) 
+    {
+        timeElapsed += Time.deltaTime;
+        if(timeElapsed >= cooldown) 
+        {
+            return true;
+        }
+        else { return false; }
     }
 }

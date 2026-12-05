@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8526925350006849884}
   - component: {fileID: 4801808732462172611}
   - component: {fileID: 4216383309895342122}
+  - component: {fileID: -2515604916401729897}
   m_Layer: 0
   m_Name: TestObject
   m_TagString: Drag
@@ -166,3 +167,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 0
+--- !u!114 &-2515604916401729897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1849920132784968225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93599d0627db2ec47abf581ad75b826f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectHealth
+  Health: 3
