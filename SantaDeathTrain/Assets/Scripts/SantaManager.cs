@@ -76,9 +76,10 @@ public class SantaManager : MonoBehaviour
     {
         if(CDTimer(ref SantaAttackDelay, ref timeSinceAttack)) 
         {
-            GameObject target = targets[UnityEngine.Random.Range(0, targets.Count)];
+            
             try
             {
+                GameObject target = targets[UnityEngine.Random.Range(0, targets.Count)];
                 target.GetComponent<ObjectStats>().TakeDamage(SantaDamage);
                 if (target.GetComponent<ObjectStats>().Health <= 0)
                 {
@@ -91,6 +92,7 @@ public class SantaManager : MonoBehaviour
                     else {targets.Remove(target); }
                     Destroy(target);
                 }
+                timeSinceAttack = 0f;
 
             }
             catch (Exception e)

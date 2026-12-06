@@ -28,7 +28,7 @@ public class ObjectManager : MonoBehaviour
 
                     if (rb.linearVelocity.magnitude < 0.3f || stats.Colliding)
                     {
-                        StartCoroutine(ExecuteAfterTime(1));
+                        StartCoroutine(ExecuteAfterTime(1, objects[i]));
                     }
                     else
                     {
@@ -43,11 +43,13 @@ public class ObjectManager : MonoBehaviour
 
     }
 
-    IEnumerator ExecuteAfterTime(float time)
+    IEnumerator ExecuteAfterTime(float time, GameObject selectedObject)
     {
         yield return new WaitForSeconds(time);
 
         // Code to execute after the delay
-        rb.linearDamping = stats.defaultDrag;
+        if(selectedObject != null) 
+        { selectedObject.GetComponent<Rigidbody2D>().linearDamping = selectedObject.GetComponent<ObjectStats>().defaultDrag; }
+        
     }
 }
