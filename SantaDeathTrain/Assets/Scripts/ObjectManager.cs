@@ -44,21 +44,6 @@ public class ObjectManager : MonoBehaviour
         }
 
     }
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Santa"))
-        {
-            rb.constraints = RigidbodyConstraints2D.FreezePosition;
-        }
-    }
-
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.CompareTag("Santa"))
-        {
-            rb.constraints = RigidbodyConstraints2D.None;
-        }
-    }
 
     IEnumerator ExecuteAfterTime(float time, GameObject selectedObject)
     {

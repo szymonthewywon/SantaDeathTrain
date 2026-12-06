@@ -28,7 +28,7 @@ public class SantaManager : MonoBehaviour
     void Start()
     {
         SantaRigidbody = GetComponent<Rigidbody2D>();
-        //StartSanta();
+        StartSanta();
     }
 
 
@@ -46,7 +46,16 @@ public class SantaManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        Move();
+        if (!Active) return;
+        if (targets.Count <= 0)
+        {
+            Move();
+        }
+        else
+        {
+            SantaRigidbody.linearVelocity = Vector2.zero;
+        }
+
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {

@@ -18,4 +18,22 @@ public class ObjectStats : MonoBehaviour
         Health -= damage;
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("Collision with: " + collision.gameObject.name);
+        if (collision.gameObject.CompareTag("Santa"))
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezePosition;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        Debug.Log("Collision Exit with: " + collision.gameObject.name);
+        if (collision.gameObject.CompareTag("Santa"))
+        {
+            rb.constraints = RigidbodyConstraints2D.None;
+        }
+    }
+
 }
