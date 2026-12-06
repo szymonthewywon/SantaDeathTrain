@@ -28,7 +28,7 @@ public class SantaManager : MonoBehaviour
     void Start()
     {
         SantaRigidbody = GetComponent<Rigidbody2D>();
-        StartSanta();
+        //StartSanta();
     }
 
 

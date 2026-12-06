@@ -97,10 +97,14 @@ public class Dragger : MonoBehaviour
     {
         if (m1Up)
         {
+            if (draggedObject != null)
+            {
+                draggedObject.GetComponent<ObjectStats>().Dragged = false;
+                dragRB = null;
+                draggedObject = null;
+            }
             Debug.Log("Stopped Drag");
-            draggedObject.GetComponent<ObjectStats>().Dragged = false;
-            dragRB = null;
-            draggedObject = null;
+            
             currentState = CheckState;
         }
 
