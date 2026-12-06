@@ -17,14 +17,20 @@ public class ObjectManager : MonoBehaviour
         
         for (int i = 0; i < objects.Length; i++) 
         {
+            Debug.Log(i);
             stats = objects[i].GetComponent<ObjectStats>();
             rb = objects[i].GetComponent<Rigidbody2D>();
             if (!stats.Dragged) 
             {
-                rb.linearDamping = stats.defaultDrag / 3f;
+                
+                
                 if (rb.linearVelocity.magnitude < 0.3f || stats.Colliding)
                 {
                     StartCoroutine(ExecuteAfterTime(1));
+                }
+                else
+                {
+                    rb.linearDamping = stats.defaultDrag / 3f;
                 }
             }
             
