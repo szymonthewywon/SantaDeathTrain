@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ObjectManager : MonoBehaviour
@@ -29,6 +30,7 @@ public class ObjectManager : MonoBehaviour
                     if (rb.linearVelocity.magnitude < 0.3f || stats.Colliding)
                     {
                         StartCoroutine(ExecuteAfterTime(1, objects[i]));
+
                     }
                     else
                     {
@@ -41,6 +43,21 @@ public class ObjectManager : MonoBehaviour
             
         }
 
+    }
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Santa"))
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezePosition;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Santa"))
+        {
+            rb.constraints = RigidbodyConstraints2D.None;
+        }
     }
 
     IEnumerator ExecuteAfterTime(float time, GameObject selectedObject)
