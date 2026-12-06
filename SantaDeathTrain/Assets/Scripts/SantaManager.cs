@@ -19,7 +19,7 @@ public class SantaManager : MonoBehaviour
 
     [Header("Santa Frost Settings")]
     public float SantaFrost = 0f;
-    [SerializeField] private float SantaFrostLimit;
+    [SerializeField] public float SantaFrostLimit;
 
     [Header("Santa Timer Settings")]
     [SerializeField] private float timeSinceAttack;
