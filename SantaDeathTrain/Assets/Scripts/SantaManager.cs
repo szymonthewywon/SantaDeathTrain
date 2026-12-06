@@ -28,6 +28,7 @@ public class SantaManager : MonoBehaviour
     void Start()
     {
         SantaRigidbody = GetComponent<Rigidbody2D>();
+        StartSanta();
     }
 
 
@@ -39,12 +40,18 @@ public class SantaManager : MonoBehaviour
         {
             Attack();
         }
-        Move();
+        
 
+    }
+
+    private void FixedUpdate()
+    {
+        Move();
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         targets.Add(collision.gameObject);
+        collision.gameObject.GetComponent<ObjectStats>().Colliding = true;
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -56,6 +63,8 @@ public class SantaManager : MonoBehaviour
             targets.TrimExcess();
         }
         else { targets.Remove(collision.gameObject); }
+
+        collision.gameObject.GetComponent<ObjectStats>().Colliding = false;
     }
 
     private void Move()

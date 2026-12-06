@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -5,20 +6,37 @@ public class ObjectManager : MonoBehaviour
 {
     GameObject[] objects;
     private ObjectStats stats;
+    private Rigidbody2D rb;
     private void Start()
     {
         objects = GameObject.FindGameObjectsWithTag("Drag");
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         
         for (int i = 0; i < objects.Length; i++) 
         {
             stats = objects[i].GetComponent<ObjectStats>();
-            if (!stats.Dragged && objects[i]) 
-            { }
+            rb = objects[i].GetComponent<Rigidbody2D>();
+            if (!stats.Dragged) 
+            {
+                rb.linearDamping = stats.defaultDrag / 3f;
+                if (rb.linearVelocity.magnitude < 0.3f || stats.Colliding)
+                {
+                    StartCoroutine(ExecuteAfterTime(1));
+                }
+            }
+            
         }
 
+    }
+
+    IEnumerator ExecuteAfterTime(float time)
+    {
+        yield return new WaitForSeconds(time);
+
+        // Code to execute after the delay
+        rb.linearDamping = stats.defaultDrag;
     }
 }

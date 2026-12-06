@@ -4,6 +4,7 @@ public class ObjectStats : MonoBehaviour
 {
     public int Health;
     public bool Dragged;
+    public bool Colliding;
     public Rigidbody2D rb;
     public float defaultDrag;
 
