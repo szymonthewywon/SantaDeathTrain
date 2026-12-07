@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class SantaManager : MonoBehaviour
 {
+
+    [Header("Sprite Settings")]
+    // [SerializeField] private SpriteRenderer santaSpriteBody;
+    // [SerializeField] private SpriteRenderer santaSpriteHead;
     [Header("Santa Speed Settings")]
     [SerializeField] private Rigidbody2D SantaRigidbody;
     [SerializeField] private float SantaSpeed = 0f;
@@ -20,6 +24,7 @@ public class SantaManager : MonoBehaviour
     [Header("Santa Frost Settings")]
     public float SantaFrost = 0f;
     [SerializeField] public float SantaFrostLimit;
+    public bool enraged;
 
     [Header("Santa Timer Settings")]
     [SerializeField] private float timeSinceAttack;

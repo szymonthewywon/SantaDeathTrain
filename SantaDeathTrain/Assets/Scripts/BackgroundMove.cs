@@ -14,7 +14,7 @@ public class BackgroundMove : MonoBehaviour
     {
         while (true)
         {
-        transform.position = new Vector3(transform.position.x, transform.position.y + 0.1f, transform.position.z);
+        transform.position = new Vector3(transform.position.x, transform.position.y + speed, transform.position.z);
         if (transform.position.y > maxYBeforeTeleport)
         {
         transform.position = new Vector3(transform.position.x, transform.position.y - 120f, transform.position.z);
