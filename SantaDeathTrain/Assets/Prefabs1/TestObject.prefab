@@ -152,7 +152,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 1
+  m_Mass: 2
   m_LinearDamping: 0.7
   m_AngularDamping: 0.7
   m_GravityScale: 0
@@ -184,3 +184,5 @@ MonoBehaviour:
   Colliding: 0
   rb: {fileID: 0}
   defaultDrag: 0
+  defaultMass: 2
+  collisionMass: 10

@@ -7,6 +7,8 @@ public class ObjectStats : MonoBehaviour
     public bool Colliding;
     public Rigidbody2D rb;
     public float defaultDrag;
+    public float defaultMass;
+    public float collisionMass;
 
     private void Start()
     {
@@ -27,7 +29,7 @@ public class ObjectStats : MonoBehaviour
         }
         else if (collision.gameObject.CompareTag("Santa"))
         {
-            rb.constraints = RigidbodyConstraints2D.FreezePosition;
+            rb.mass = collisionMass;
         }
         
     }
@@ -37,7 +39,7 @@ public class ObjectStats : MonoBehaviour
         if (rb == null) return;
         if (collision.gameObject.CompareTag("Santa"))
         {
-            rb.constraints = RigidbodyConstraints2D.None;
+            rb.mass = defaultMass;
         }
     }
 
