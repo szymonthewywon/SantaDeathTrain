@@ -20,16 +20,21 @@ public class ObjectStats : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Collision with: " + collision.gameObject.name);
-        if (collision.gameObject.CompareTag("Santa"))
+        if (rb == null) return;
+        if (gameObject.CompareTag("Door"))
+        {
+            rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+        else if (collision.gameObject.CompareTag("Santa"))
         {
             rb.constraints = RigidbodyConstraints2D.FreezePosition;
         }
+        
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        Debug.Log("Collision Exit with: " + collision.gameObject.name);
+        if (rb == null) return;
         if (collision.gameObject.CompareTag("Santa"))
         {
             rb.constraints = RigidbodyConstraints2D.None;
