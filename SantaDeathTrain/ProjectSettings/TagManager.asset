@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Drag
   - Santa
+  - Door
   layers:
   - Default
   - TransparentFX
