@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 4849219330055863145}
   - component: {fileID: 6650583135766179428}
   - component: {fileID: 3514515352280666325}
+  - component: {fileID: 1937294549519532758}
   m_Layer: 0
   m_Name: Door
   m_TagString: Door
@@ -199,3 +200,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   linkedCarriage: {fileID: 0}
   frostedCarriage: {fileID: 0}
+--- !u!114 &1937294549519532758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4802553956905246070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04ff8096e1c483b4a9f3dad26926883b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
