@@ -78,7 +78,7 @@ public class SantaManager : MonoBehaviour
 
     private void Move()
     {
-        SantaRigidbody.linearVelocity = Vector2.right * SantaSpeed;
+        SantaRigidbody.linearVelocity = Vector2.down * SantaSpeed;
     }
 
     private void Attack() 
