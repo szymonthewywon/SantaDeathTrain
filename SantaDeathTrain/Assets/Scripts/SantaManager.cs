@@ -141,7 +141,7 @@ public class SantaManager : MonoBehaviour
     {
         if (SantaFrost <= (SantaFrostLimit * 0.666f)) return;
         enraged = true;
-        Animator.SetBool("Enraged", true);
+        Animator.SetBool("enraged", true);
     }
     private void ManageFace()
     {
