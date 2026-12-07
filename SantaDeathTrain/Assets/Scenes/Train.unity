@@ -168,7 +168,7 @@ GameObject:
   m_Component:
   - component: {fileID: 12652547}
   - component: {fileID: 12652548}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: InvisibleWall (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -368,7 +368,7 @@ GameObject:
   m_Component:
   - component: {fileID: 153150756}
   - component: {fileID: 153150757}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: InvisibleWall (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -606,7 +606,8 @@ GameObject:
   - component: {fileID: 200588610}
   - component: {fileID: 200588609}
   - component: {fileID: 200588608}
-  m_Layer: 0
+  - component: {fileID: 200588611}
+  m_Layer: 3
   m_Name: CameraFollowPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -669,6 +670,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &200588611
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200588607}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1001 &253389273
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1083,6 +1130,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b62d02c05be445f48b46ff7730eebed5, type: 3}
+--- !u!1 &567533502 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4802553956905246070, guid: b62d02c05be445f48b46ff7730eebed5, type: 3}
+  m_PrefabInstance: {fileID: 1823164336}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &574256242 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2121133991676716154, guid: 5aa86b4cd2af1534cb669a57959c9f5f, type: 3}
@@ -1222,7 +1274,7 @@ GameObject:
   m_Component:
   - component: {fileID: 752792329}
   - component: {fileID: 752792330}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: InvisibleWall (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1305,6 +1357,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8801622965579378010, guid: b62d02c05be445f48b46ff7730eebed5, type: 3}
   m_PrefabInstance: {fileID: 1823164336}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &885604125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567533502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04ff8096e1c483b4a9f3dad26926883b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinalDoor
+  timeToWait: 1
 --- !u!1 &896063445
 GameObject:
   m_ObjectHideFlags: 0
@@ -1315,7 +1380,7 @@ GameObject:
   m_Component:
   - component: {fileID: 896063446}
   - component: {fileID: 896063447}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: InvisibleWall (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2306,7 +2371,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1462912453}
   - component: {fileID: 1462912454}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: InvisibleWall (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2384,7 +2449,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1496689661}
   - component: {fileID: 1496689662}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: InvisibleWall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2589,7 +2654,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1610288954}
   - component: {fileID: 1610288955}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: InvisibleWall (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2868,17 +2933,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1084326907595142316, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1167542082744161890, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_Radius
-      value: 1.2308601
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1167542082744161890, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: m_Offset.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1167542082744161890, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_Offset.y
-      value: -0.21561754
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2382065838772845283, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_Name
       value: Santa
+      objectReference: {fileID: 0}
+    - target: {fileID: 2382065838772845283, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2964,7 +3041,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4802553956905246070, guid: b62d02c05be445f48b46ff7730eebed5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 885604125}
   m_SourcePrefab: {fileID: 100100000, guid: b62d02c05be445f48b46ff7730eebed5, type: 3}
 --- !u!1001 &1828541303
 PrefabInstance:
@@ -3539,7 +3619,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2113606660}
   - component: {fileID: 2113606661}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: InvisibleWall (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
