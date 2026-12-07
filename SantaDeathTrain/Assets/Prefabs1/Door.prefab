@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5348133023536184070}
   - component: {fileID: 4849219330055863145}
   - component: {fileID: 6650583135766179428}
+  - component: {fileID: 3514515352280666325}
   m_Layer: 0
   m_Name: Door
   m_TagString: Drag
@@ -184,3 +185,17 @@ MonoBehaviour:
   Colliding: 0
   rb: {fileID: 0}
   defaultDrag: 0
+--- !u!114 &3514515352280666325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4802553956905246070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66884166aa670994a95c4be0973f7b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  linkedCarriage: {fileID: 0}
+  frostedCarriage: {fileID: 0}
