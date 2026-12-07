@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9128732199273884700
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3794688299489088349}
+  - component: {fileID: 4351350308388733585}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3794688299489088349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9128732199273884700}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 216.36311, y: 114.7794, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4351350308388733585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9128732199273884700}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 167f23fecce6793438b278cf6982c330, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  AudioClipList:
+  - {fileID: 8300000, guid: 7dca8c63ea574ba48a4f7848d7aff430, type: 3}
+  - {fileID: 8300000, guid: 8b7eba43b628fc040aa9207f5c40059b, type: 3}
+  - {fileID: 8300000, guid: 4ecd78d36b924ae4bbd2737db1467b57, type: 3}
+  - {fileID: 8300000, guid: 4b5a0f40e75bb49458590529760367d4, type: 3}
+  - {fileID: 8300000, guid: a1515335a2972f947aa766de65e3582d, type: 3}
+  - {fileID: 8300000, guid: fea5e0f0531e79c44bf7a8eea8633344, type: 3}
+  - {fileID: 8300000, guid: 76a79d691023ade4292be97a4efce57e, type: 3}
+  - {fileID: 8300000, guid: 3f124487efef4e440afc9fc21c2fa9cb, type: 3}
+  - {fileID: 8300000, guid: 6b2332051d492724699388b5b389b039, type: 3}
+  SfxSource: {fileID: 0}
+  TalkSource: {fileID: 0}
