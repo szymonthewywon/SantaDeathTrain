@@ -83,7 +83,6 @@ public class SantaManager : MonoBehaviour
 
     private void Move()
     {
-        Debug.Log("Santa is moving downwards");
         SantaRigidbody.linearVelocity = Vector2.down * SantaSpeed;
     }
 
