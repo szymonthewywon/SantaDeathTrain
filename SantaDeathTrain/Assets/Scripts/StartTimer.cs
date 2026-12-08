@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
+
 public class StartTimer : MonoBehaviour
 {
     public TMP_Text timerText;
@@ -36,4 +37,6 @@ public class StartTimer : MonoBehaviour
         eerie.gameObject.SetActive(false);
         santaSong.gameObject.SetActive(true);
     }
+
+    
 }
