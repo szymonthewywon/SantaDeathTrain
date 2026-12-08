@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SantaManager : MonoBehaviour
 {
@@ -55,6 +56,7 @@ public class SantaManager : MonoBehaviour
         if (SantaFrost >= SantaFrostLimit)
         {
             Snowgrave();
+            StartCoroutine(DieAfterTime(3f));
         }
 
 
@@ -147,7 +149,6 @@ public class SantaManager : MonoBehaviour
             yield return null;
         }
     }
-
     public void Enrage()
     {
         if (SantaFrost <= (SantaFrostLimit * 0.666f)) return;
@@ -189,6 +190,11 @@ public class SantaManager : MonoBehaviour
         Animator.SetBool("enraged", false);
         Animator.SetBool("dead", true);
     }
+    IEnumerator DieAfterTime(float time)
+    {
+        yield return new WaitForSeconds(time);
+        SceneManager.LoadScene("Win");
+    }       
     private void ManageFace()
     {
         if(targets.Count > 0)
