@@ -10,9 +10,9 @@ public class CursorManager : MonoBehaviour
     {
         if (m1)
         {
-            Cursor.SetCursor(grabTex, new Vector2(100f, 100f), CursorMode.ForceSoftware);
+            Cursor.SetCursor(grabTex, new Vector2(50f, 50f), CursorMode.ForceSoftware);
         }
-        else { Cursor.SetCursor(tex, new Vector2(100f, 100f), CursorMode.ForceSoftware); }
+        else { Cursor.SetCursor(tex, new Vector2(50f, 50f), CursorMode.ForceSoftware); }
 
         if (Input.GetMouseButtonDown(0))
         {
