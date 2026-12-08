@@ -8,8 +8,12 @@ public class SantaManager : MonoBehaviour
 {
 
     [Header("Sprite Settings")]
-    // [SerializeField] private SpriteRenderer santaSpriteBody;
-    // [SerializeField] private SpriteRenderer santaSpriteHead;
+    public SpriteRenderer SantaFace;
+    public Animator Animator;
+    public Sprite NormalNeutral;
+    public Sprite NormalAttacking;
+    public Sprite RageNeutral;
+    public Sprite RageAttacking;
     [Header("Santa Speed Settings")]
     [SerializeField] private Rigidbody2D SantaRigidbody;
     [SerializeField] private float SantaSpeed = 0f;
@@ -45,6 +49,8 @@ public class SantaManager : MonoBehaviour
         {
             Attack();
         }
+        Enrage();
+        ManageFace();
         
 
     }
@@ -130,7 +136,37 @@ public class SantaManager : MonoBehaviour
         }
     }
 
-
+    public void Enrage()
+    {
+        if (SantaFrost <= (SantaFrostLimit * 0.666f)) return;
+        enraged = true;
+        Animator.SetBool("enraged", true);
+    }
+    private void ManageFace()
+    {
+        if(targets.Count > 0)
+        {
+            if (enraged)
+            {
+                SantaFace.sprite = RageAttacking;
+            }
+            else
+            {
+                SantaFace.sprite = NormalAttacking;
+            }
+        }
+        else
+        {
+            if (enraged)
+            {
+                SantaFace.sprite = RageNeutral;
+            }
+            else
+            {
+                SantaFace.sprite = NormalNeutral;
+            }
+        }
+    }
     public void StartSanta()
     {
         Active = true;
