@@ -75,8 +75,11 @@ public class SantaManager : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        targets.Add(collision.gameObject);
-        collision.gameObject.GetComponent<ObjectStats>().Colliding = true;
+        if (collision.otherCollider.gameObject != gameObject)
+            return;
+
+            targets.Add(collision.gameObject);
+            collision.gameObject.GetComponent<ObjectStats>().Colliding = true;
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -126,6 +129,10 @@ public class SantaManager : MonoBehaviour
             }
         }
   
+    }
+    public void StartFrost()
+    {
+        StartCoroutine(Frost());
     }
     IEnumerator Frost()
     {
@@ -215,8 +222,8 @@ public class SantaManager : MonoBehaviour
     public void StartSanta()
     {
         Active = true;
-        StartCoroutine(Frost());
     }
+
 
     private bool CDTimer(ref float cooldown, ref float timeElapsed) 
     {
