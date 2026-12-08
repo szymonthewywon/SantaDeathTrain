@@ -59,7 +59,7 @@ public class SantaManager : MonoBehaviour
         {
             Debug.Log("Snowgrave1");
             Snowgrave();
-            StartCoroutine(DieAfterTime(3f));
+            StartCoroutine(DieAfterTime(10f));
         }
 
 
