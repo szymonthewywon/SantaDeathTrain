@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 
@@ -6,6 +7,7 @@ public class BackgroundMove : MonoBehaviour
     public float maxYBeforeTeleport;
     public float speed;
 
+    public bool useFixedDeltaTime;
     private void Start()
     {
         StartCoroutine(StartMoving());
@@ -14,14 +16,13 @@ public class BackgroundMove : MonoBehaviour
     {
         while (true)
         {
-        transform.position = new Vector3(transform.position.x, transform.position.y + speed, transform.position.z);
-        if (transform.position.y > maxYBeforeTeleport)
-        {
-        transform.position = new Vector3(transform.position.x, transform.position.y - 120f, transform.position.z);
+            float delta = useFixedDeltaTime ? Time.fixedDeltaTime : Time.deltaTime;
+            transform.position += Vector3.up * speed * delta;
+            if (transform.position.y > maxYBeforeTeleport)
+            {
+                transform.position += Vector3.down * 120f;
+            }
+            yield return useFixedDeltaTime ? new WaitForFixedUpdate() : null;
         }
-        yield return null;
-        }
-        
-
     }
 }

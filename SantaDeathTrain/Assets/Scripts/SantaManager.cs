@@ -57,8 +57,8 @@ public class SantaManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!Active) return;
-        if (targets.Count <= 0)
+        
+        if (targets.Count <= 0 && Active)
         {
             Move();
         }
@@ -141,6 +141,12 @@ public class SantaManager : MonoBehaviour
         if (SantaFrost <= (SantaFrostLimit * 0.666f)) return;
         enraged = true;
         Animator.SetBool("enraged", true);
+    }
+    public void Snowgrave()
+    {
+        Active = false;
+        Animator.SetBool("enraged", false);
+        Animator.SetBool("dead", true);
     }
     private void ManageFace()
     {

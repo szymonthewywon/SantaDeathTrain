@@ -1410,6 +1410,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2121133991676716154, guid: 70023ec730d9f824399568da6e5500f4, type: 3}
   m_PrefabInstance: {fileID: 463876090}
   m_PrefabAsset: {fileID: 0}
+--- !u!212 &464335163 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 4100472717920412626, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+  m_PrefabInstance: {fileID: 1774305692}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &496966316
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3357,6 +3362,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2121133991676716154, guid: 70023ec730d9f824399568da6e5500f4, type: 3}
   m_PrefabInstance: {fileID: 1187628413}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1209198222 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 4205126583412471694, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+  m_PrefabInstance: {fileID: 1774305692}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1233953465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5106,9 +5116,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 252609559869662558, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: m_Mass
+      value: 5.309291
+      objectReference: {fileID: 0}
+    - target: {fileID: 252609559869662558, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_Constraints
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: Animator
+      value: 
+      objectReference: {fileID: 1209198222}
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: SantaFace
+      value: 
+      objectReference: {fileID: 464335163}
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: RageNeutral
+      value: 
+      objectReference: {fileID: 21300000, guid: c1357a2c9c1867646963f40a9bae4393, type: 3}
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: NormalNeutral
+      value: 
+      objectReference: {fileID: 21300000, guid: 2eff100fdd835994cb4de77617fb8649, type: 3}
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: RageAttacking
+      value: 
+      objectReference: {fileID: 21300000, guid: 5510a30b0e1373145891edae750957b5, type: 3}
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: NormalAttacking
+      value: 
+      objectReference: {fileID: 21300000, guid: 282c6a0793cbdaa42a908d52b2563216, type: 3}
     - target: {fileID: 933390754562749056, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
