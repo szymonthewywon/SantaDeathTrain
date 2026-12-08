@@ -200,12 +200,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2db1a036300a0f45b5f7d4dc1ba9175, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  SantaFace: {fileID: 0}
-  Animator: {fileID: 0}
-  NormalNeutral: {fileID: 0}
-  NormalAttacking: {fileID: 0}
-  RageNeutral: {fileID: 0}
-  RageAttacking: {fileID: 0}
+  SantaFace: {fileID: 4100472717920412626}
+  Animator: {fileID: 4205126583412471694}
+  NormalNeutral: {fileID: 21300000, guid: 2eff100fdd835994cb4de77617fb8649, type: 3}
+  NormalAttacking: {fileID: 21300000, guid: 282c6a0793cbdaa42a908d52b2563216, type: 3}
+  RageNeutral: {fileID: 21300000, guid: c1357a2c9c1867646963f40a9bae4393, type: 3}
+  RageAttacking: {fileID: 21300000, guid: 5510a30b0e1373145891edae750957b5, type: 3}
   SantaRigidbody: {fileID: 0}
   SantaSpeed: 1
   Active: 1
@@ -228,7 +228,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 1
-  m_Mass: 1
+  m_Mass: 4.072154
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
@@ -242,7 +242,7 @@ Rigidbody2D:
   m_Interpolate: 2
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 6
+  m_Constraints: 5
 --- !u!58 &1167542082744161890
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -277,8 +277,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: 0, y: -0.6654992}
+  m_Radius: 0.75809336
 --- !u!95 &4205126583412471694
 Animator:
   serializedVersion: 7
