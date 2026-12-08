@@ -145,6 +145,8 @@ public class SantaManager : MonoBehaviour
         if (SantaFrost <= (SantaFrostLimit * 0.666f)) return;
         enraged = true;
         Animator.SetBool("enraged", true);
+        SantaDamage = 2;
+        SantaSpeed = 2f;
     }
     public void Snowgrave()
     {
