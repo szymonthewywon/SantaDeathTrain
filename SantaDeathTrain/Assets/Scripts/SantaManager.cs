@@ -50,8 +50,13 @@ public class SantaManager : MonoBehaviour
             Attack();
         }
         Enrage();
+        IncreaseStats();
         ManageFace();
-        
+        if (SantaFrost >= SantaFrostLimit)
+        {
+            Snowgrave();
+        }
+
 
     }
 
@@ -142,6 +147,35 @@ public class SantaManager : MonoBehaviour
         enraged = true;
         Animator.SetBool("enraged", true);
     }
+    private void IncreaseStats()
+    {
+        if (SantaFrost >= (SantaFrostLimit * 0.666f))
+        {
+            SantaSpeed = 2;
+            SantaDamage = 2;
+        }
+        else if (SantaFrost >= (SantaFrostLimit * 0.47f))
+        {
+            SantaSpeed = 1.75f;
+            SantaDamage = 1;
+        }
+        else if (SantaFrost >= (SantaFrostLimit * 0.33f))
+        {
+            SantaSpeed = 1.5f;
+            SantaDamage = 1;
+        }
+        else if (SantaFrost >= (SantaFrostLimit * 0.2f))
+        {
+            SantaSpeed = 1.25f;
+            SantaDamage = 1;
+        }
+        else
+        {
+            SantaSpeed = 1;
+            SantaDamage = 1;
+        }
+
+    }
     public void Snowgrave()
     {
         Active = false;
@@ -171,6 +205,11 @@ public class SantaManager : MonoBehaviour
             {
                 SantaFace.sprite = NormalNeutral;
             }
+            if (Animator.GetBool("dead"))
+            {
+                SantaFace.enabled = false;
+            }
+           
         }
     }
     public void StartSanta()

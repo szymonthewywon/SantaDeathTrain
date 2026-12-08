@@ -180,11 +180,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93599d0627db2ec47abf581ad75b826f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObjectHealth
-  Health: 10
+  Health: 5
   Dragged: 0
   Colliding: 0
   rb: {fileID: 0}
   defaultDrag: 1e+16
+  defaultMass: 0
+  collisionMass: 0
 --- !u!114 &3514515352280666325
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -199,3 +201,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   linkedCarriage: {fileID: 0}
   frostedCarriage: {fileID: 0}
+  giftTable: {fileID: 0}
+  giftChair: {fileID: 0}
+  giftPumpkin: {fileID: 0}
+  furniture: {fileID: 0}
