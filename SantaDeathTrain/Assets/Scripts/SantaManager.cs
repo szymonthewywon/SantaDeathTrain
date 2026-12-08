@@ -51,7 +51,11 @@ public class SantaManager : MonoBehaviour
         }
         Enrage();
         ManageFace();
-        
+        if (SantaFrost >= SantaFrostLimit)
+        {
+            Snowgrave();
+        }
+
 
     }
 
@@ -171,6 +175,11 @@ public class SantaManager : MonoBehaviour
             {
                 SantaFace.sprite = NormalNeutral;
             }
+            if (Animator.GetBool("dead"))
+            {
+                SantaFace.enabled = false;
+            }
+           
         }
     }
     public void StartSanta()
