@@ -1,18 +1,12 @@
-using System.Collections;
 using UnityEngine;
 
 public class BackgroundMove : MonoBehaviour
 {
     public float maxYBeforeTeleport;
     public float speed;
-    private void FixedUpdate()
+    private void Update()
     {
-
-            Move();
-    }
-    void Move()
-    {
-        transform.position += Vector3.up * speed;
+        transform.position += Vector3.up * speed * Time.deltaTime;
         if (transform.position.y > maxYBeforeTeleport)
         {
             transform.position += Vector3.down * 120f;

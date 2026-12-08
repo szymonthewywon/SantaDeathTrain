@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &2212788029706415931
 GameObject:
   m_ObjectHideFlags: 0
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &2559290317664918018
 GameObject:
   m_ObjectHideFlags: 0
@@ -317,7 +317,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &3052497006318838837
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,7 +423,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &3281588234252911749
 GameObject:
   m_ObjectHideFlags: 0
@@ -529,7 +529,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &5568610232945054315
 GameObject:
   m_ObjectHideFlags: 0
@@ -635,7 +635,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &6304310319779157959
 GameObject:
   m_ObjectHideFlags: 0
@@ -741,7 +741,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &7089195609058298708
 GameObject:
   m_ObjectHideFlags: 0
@@ -847,7 +847,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &8192945539058657164
 GameObject:
   m_ObjectHideFlags: 0
@@ -953,7 +953,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BackgroundMove
   maxYBeforeTeleport: 22
-  speed: 0.02
+  speed: 10
 --- !u!1 &8388708954492458095
 GameObject:
   m_ObjectHideFlags: 0
