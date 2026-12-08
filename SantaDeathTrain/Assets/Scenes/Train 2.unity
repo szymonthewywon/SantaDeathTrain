@@ -5213,7 +5213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4100472717920412626, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_SortingOrder
-      value: 5
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 9071102138889373928, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_SortingOrder
