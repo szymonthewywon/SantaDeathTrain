@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class AudioManager : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class AudioManager : MonoBehaviour
 	[SerializeField] AudioSource TalkSource;
 	Dictionary<string, Clip> AudioClips = new Dictionary<string, Clip>();
 	Clip selectedClip;
+	public float cooldown;
+	private float timeElapsedd;
 
 	enum Clip
 	{
@@ -48,9 +51,21 @@ public class AudioManager : MonoBehaviour
 
 	public void PlayClip(string key)
 	{
-		SfxSource.resource = GetClip(key);
+		SfxSource.generator = GetClip(key);
 		SfxSource.Play();
 	}
+
+	public void PlayRandomClip() 
+	{
+		SfxSource.generator = ListClip(Mathf.RoundToInt(Random.Range(0f, 8f)));
+        SfxSource.Play();
+    }
+
+	public AudioClip ListClip(int index) 
+	{
+        AudioClip thisClip = AudioClipList[index];
+		return thisClip;
+    }
 
 	public void Talk()
 	{
@@ -59,8 +74,20 @@ public class AudioManager : MonoBehaviour
 
 	public void Update()
 	{
-		
+		if(CDTimer(ref cooldown, ref timeElapsedd)) 
+		{
+			PlayRandomClip();
+			timeElapsedd = 0f;
+		}
 	}
-
+    private bool CDTimer(ref float cooldown, ref float timeElapsed)
+    {
+        timeElapsed += Time.deltaTime;
+        if (timeElapsed >= cooldown)
+        {
+            return true;
+        }
+        else { return false; }
+    }
 
 }
