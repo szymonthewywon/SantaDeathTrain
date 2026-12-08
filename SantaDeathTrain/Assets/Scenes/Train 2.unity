@@ -1494,7 +1494,7 @@ MonoBehaviour:
   santa: {fileID: 1147661187}
   eerie: {fileID: 609709197}
   santaSong: {fileID: 432765252}
-  time: 35
+  time: 34
 --- !u!114 &453492806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5161,6 +5161,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 693103690600220963, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
+      propertyPath: AudioManager
+      value: 
+      objectReference: {fileID: 1031811484}
     - target: {fileID: 933390754562749056, guid: d73a73db3f3d89741a39fa3e2604ba58, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

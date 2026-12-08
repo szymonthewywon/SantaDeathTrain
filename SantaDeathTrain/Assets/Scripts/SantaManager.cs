@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SantaManager : MonoBehaviour
 {
@@ -33,6 +34,8 @@ public class SantaManager : MonoBehaviour
     [Header("Santa Timer Settings")]
     [SerializeField] private float timeSinceAttack;
 
+    public GameObject AudioManager;
+
 
     void Start()
     {
@@ -54,6 +57,7 @@ public class SantaManager : MonoBehaviour
         ManageFace();
         if (SantaFrost >= SantaFrostLimit)
         {
+            Debug.Log("Snowgrave1");
             Snowgrave();
         }
 
@@ -139,11 +143,6 @@ public class SantaManager : MonoBehaviour
         while (true)
         {
             SantaFrost += Time.deltaTime;
-            if (SantaFrost >= SantaFrostLimit)
-            {
-                Active = false;
-                yield break;
-            }
             yield return null;
         }
     }
@@ -185,9 +184,14 @@ public class SantaManager : MonoBehaviour
     }
     public void Snowgrave()
     {
+        Debug.Log("Snowgrave");
         Active = false;
         Animator.SetBool("enraged", false);
         Animator.SetBool("dead", true);
+        SantaFace.sprite = null;
+        AudioManager.SetActive(false);
+        StartCoroutine(nameof(SendToWin), 10);
+        
     }
     private void ManageFace()
     {
@@ -233,5 +237,13 @@ public class SantaManager : MonoBehaviour
             return true;
         }
         else { return false; }
+    }
+
+    IEnumerator SendToWin(float time) 
+    {
+        yield return new WaitForSeconds(time);
+        SceneManager.LoadScene("Win");
+
+
     }
 }

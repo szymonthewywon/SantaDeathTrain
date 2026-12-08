@@ -36,4 +36,6 @@ public class StartTimer : MonoBehaviour
         eerie.gameObject.SetActive(false);
         santaSong.gameObject.SetActive(true);
     }
+
+    
 }
